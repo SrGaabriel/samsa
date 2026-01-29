@@ -1,0 +1,14 @@
+name = "samsa"
+version = "0.1.0"
+defaultTargets = ["samsa"]
+
+[[lean_lib]]
+name = "Samsa"
+
+[[lean_exe]]
+name = "samsa"
+root = "Main"
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
