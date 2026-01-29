@@ -45,3 +45,10 @@ theorem softmax_sum_one (v : Vec d) (h : d > 0) :
   ring_nf
   rw [← Finset.sum_mul]
   exact mul_inv_cancel₀ (ne_of_gt h_sum)
+
+theorem attention_weighted_sum (q : Vec d) (K : Mat n d) (h : n > 0) :
+  Finset.univ.sum (fun i => softmax (fun j => dot q (K j)) i) = 1 := by
+  let scores := fun i => dot q (K i)
+  have h_softmax := softmax_sum_one scores h
+  exact h_softmax
+
